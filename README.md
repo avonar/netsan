@@ -3,6 +3,10 @@
 Sanitizes network configs before an LLM agent sees them: secrets are removed, public
 IPs and identifying names become consistent, reversible pseudonyms. Go stdlib only.
 
+> **Scope.** This tool solves one specific problem and was not designed as an extensible
+> framework: its purpose is to demonstrate the approach. That said, suggestions for
+> improvement are welcome — feel free to open an issue or a PR.
+
 ```sh
 go build -o netsan ./cmd/netsan
 netsan sanitize < config.gateway.json > for-agent.json   # format auto-detected
