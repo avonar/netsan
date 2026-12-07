@@ -1,0 +1,17 @@
+# /opt/netsan/ssh_config: readable by the netsan user only.
+Host *
+  User diag
+  IdentityFile /opt/netsan/id_ed25519
+  IdentitiesOnly yes
+  IdentityAgent none
+  UserKnownHostsFile /opt/netsan/known_hosts
+  # connect asks you about unknown host keys; runs never prompt (BatchMode).
+  StrictHostKeyChecking ask
+  ForwardAgent no
+  ServerAliveInterval 30
+
+Host vps-fra
+  HostName 5.9.10.11
+
+Host edge1
+  HostName 192.168.1.1

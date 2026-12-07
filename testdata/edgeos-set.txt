@@ -1,0 +1,24 @@
+set interfaces ethernet eth0 address 5.9.10.11/26
+set interfaces ethernet eth0 description 'WAN uplink'
+set interfaces ethernet eth1 address 192.168.1.1/24
+set interfaces wireguard wg0 address 10.16.1.1/24
+set interfaces wireguard wg0 listen-port 51820
+set interfaces wireguard wg0 private-key /config/auth/wg.key
+set interfaces wireguard wg0 peer PNcA+DAqV64W7LkvHyE6UFzWac146qZHnwzLcRb8ePw= allowed-ips 10.16.1.50/32
+set interfaces wireguard wg0 peer PNcA+DAqV64W7LkvHyE6UFzWac146qZHnwzLcRb8ePw= endpoint 91.198.174.192:51820
+set interfaces wireguard wg0 peer PNcA+DAqV64W7LkvHyE6UFzWac146qZHnwzLcRb8ePw= preshared-key MPbz6l0+NmLQmK4KXXsaZFlkjtGAJJH3+kBL+El3kKk=
+set interfaces wireguard wg0 peer kiftWnBYMH3TsTOwlRBZf1pQwax0bRw48Y2xT9R8IAo= endpoint 'vpn.example-home.net:51820'
+set interfaces wireguard wg0 route-allowed-ips true
+set interfaces pppoe pppoe0 user-id bob@isp
+set interfaces pppoe pppoe0 password IspPass123
+set protocols static route 185.12.64.0/22 next-hop 5.9.10.1
+set service snmp community s3cr3tCommunity authorization ro
+set service snmp contact 'Bob Smith, +1 555 0100'
+set service dns dynamic interface eth0 service custom-ddns host-name router.example-home.net
+set service dns dynamic interface eth0 service custom-ddns password 'Summer2024!'
+set system host-name ubnt-5-9-10-11
+set system login user admin authentication encrypted-password '$6$Qx1n2yHf$4vYk0yJ6yP3G8l0bq5j3cG4wLr7bD0m3X1Ff8m4T6yq2Hc5sDd8pVv0Q1nZ9w'
+set system login user admin authentication public-keys bob@laptop key AAAAC3NzaC1lZDI1NTE5AAAAIGm1pY2hhZWxzZWNyZXRrZXltYXRlcmlhbA
+set system ntp server 0.ubnt.pool.ntp.org
+set vpn ipsec site-to-site peer 185.12.64.3 authentication pre-shared-secret 'ipsec psk with spaces'
+set vpn ipsec site-to-site peer 185.12.64.3 local-address 5.9.10.11

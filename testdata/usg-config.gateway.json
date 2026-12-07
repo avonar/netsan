@@ -1,0 +1,80 @@
+{
+  // Synthetic sample, structure from the wireguard-vyatta-ubnt wiki (USG config.gateway.json)
+  "firewall": {
+    "name": {
+      "WAN_LOCAL": {
+        "rule": {
+          "20": {
+            "action": "accept",
+            "description": "WireGuard for Bob's laptop",
+            "destination": { "port": "51820" },
+            "protocol": "udp",
+            "source": { "address": "91.198.174.192" }
+          }
+        }
+      }
+    },
+    "group": {
+      "network-group": {
+        "remote_user_vpn_network": {
+          "description": "Remote User VPN subnets",
+          "network": [ "10.16.1.0/24", "5.9.10.0/26" ]
+        }
+      }
+    }
+  },
+  "interfaces": {
+    "ethernet": {
+      "eth0": {
+        "address": [ "5.9.10.11/26", "2a01:4f8:10a:1::2/64" ],
+        "description": "WAN uplink"
+      }
+    },
+    "wireguard": {
+      "wg0": {
+        "address": [ "10.16.1.1/24" ],
+        "firewall": { "in": { "name": "LAN_IN" }, "local": { "name": "LAN_LOCAL" }, "out": { "name": "LAN_OUT" } },
+        "listen-port": "51820",
+        "mtu": "1420",
+        "peer": [
+          { "PNcA+DAqV64W7LkvHyE6UFzWac146qZHnwzLcRb8ePw=": {
+              "allowed-ips": [ "10.16.1.50/32" ],
+              "endpoint": "91.198.174.192:51820",
+              "persistent-keepalive": 25,
+              "preshared-key": "MPbz6l0+NmLQmK4KXXsaZFlkjtGAJJH3+kBL+El3kKk="
+          } },
+          { "/KLjA6mkpjR4mBSrJ/rBqHYywSNxGwfqp82z6wKlYgs=": {
+              "allowed-ips": [ "10.16.1.51/32" ],
+              "endpoint": "vpn.example-home.net:51820"
+          } }
+        ],
+        "private-key": "Hp5IROs0WdrVHCYN+nbiVaveBZvZ90+b/XlKe+F1Pcc=", /* inline key, allowed per README */
+        "route-allowed-ips": "true"
+      }
+    }
+  },
+  "protocols": {
+    "static": {
+      "route": {
+        "0.0.0.0/0": { "next-hop": { "5.9.10.1": {} } },
+        "185.12.64.0/22": { "next-hop": { "5.9.10.1": {} } }
+      }
+    }
+  },
+  "service": {
+    "snmp": { "community": { "s3cr3tCommunity": { "authorization": "ro" } } },
+    "dns": { "dynamic": { "interface": { "eth0": { "service": { "custom-ddns": {
+      "host-name": [ "router.example-home.net" ],
+      "login": "bob",
+      "password": "Summer2024!",
+      "server": "dyn.example-dns.com"
+    } } } } } }
+  },
+  "system": {
+    "host-name": "ubnt-5-9-10-11",
+    "login": { "user": { "admin": { "authentication": {
+      "encrypted-password": "$6$Qx1n2yHf$4vYk0yJ6yP3G8l0bq5j3cG4wLr7bD0m3X1Ff8m4T6yq2Hc5sDd8pVv0Q1nZ9w",
+      "public-keys": { "bob@laptop": { "key": "AAAAC3NzaC1lZDI1NTE5AAAAIGm1pY2hhZWxzZWNyZXRrZXltYXRlcmlhbA", "type": "ssh-ed25519" } }
+    } } } }
+  }
+}

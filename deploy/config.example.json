@@ -1,0 +1,27 @@
+{
+  "ssh_config": "/opt/netsan/ssh_config",
+  "control_dir": "/opt/netsan/ctl",
+  "persist": "8h",
+  "timeout": "30s",
+  "targets": {
+    "vps-fra": {"host": "vps-fra", "kind": "linux", "description": "WireGuard hub"},
+    "edge1": {"host": "edge1", "kind": "edgeos", "description": "home EdgeRouter"}
+  },
+  "checks": {
+    "linux": {
+      "addr":   {"argv": ["ip", "-j", "addr"], "format": "json", "description": "interfaces and addresses"},
+      "route4": {"argv": ["ip", "-j", "route"], "format": "json", "description": "IPv4 main table"},
+      "route6": {"argv": ["ip", "-j", "-6", "route"], "format": "json", "description": "IPv6 main table"},
+      "rules":  {"argv": ["ip", "-j", "rule"], "format": "json", "description": "policy routing rules"},
+      "socks":  {"argv": ["ss", "-tuna"], "format": "lines", "description": "TCP/UDP sockets"},
+      "wg":     {"argv": ["sudo", "-n", "wg", "show", "all"], "format": "lines", "description": "WireGuard state (keys hidden by wg)"},
+      "nft":    {"argv": ["sudo", "-n", "nft", "list", "ruleset"], "format": "lines", "description": "firewall"}
+    },
+    "edgeos": {
+      "interfaces": {"argv": ["/opt/vyatta/bin/vyatta-op-cmd-wrapper", "show", "interfaces"], "format": "lines", "description": "interfaces"},
+      "routes":     {"argv": ["/opt/vyatta/bin/vyatta-op-cmd-wrapper", "show", "ip", "route"], "format": "lines", "description": "IPv4 routes"},
+      "config":     {"argv": ["/opt/vyatta/bin/vyatta-op-cmd-wrapper", "show", "configuration", "commands"], "format": "lines", "description": "running config as set commands"},
+      "wg":         {"argv": ["sudo", "-n", "wg", "show", "all"], "format": "lines", "description": "WireGuard state"}
+    }
+  }
+}
